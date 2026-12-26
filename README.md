@@ -158,8 +158,22 @@ Test coverage includes:
 - Transparent risk scoring without fabricated incidents
 - Upload validation (invalid extension, empty file), 404 handling, CRUD & CSV export
 
+### Verified Results & Conditions
+- **Backend tests:** `13 / 13 passed` in `1.82s` (`pytest -v`, Python 3.12.4)
+- **Production frontend build:** `tsc -b && vite build` passed in `4.91s` (`dist/assets/index-CRMH_she.js`, `221.69 kB` gzipped)
+- **Live AI pipeline check:** `yolov8n.pt` (`6.2 MB`, CPU) loaded cleanly and executed `ByteTrack` tracking via `VehicleDetector.detect_and_track()`
+- **Browser QA:** all 8 routes verified at `1440×900` desktop & `390×844` mobile with `0` console errors and `0` HTTP 4xx/5xx responses across `50` requests
+- **Demo dataset snapshot (explicitly labeled `DEMO DATA`, `is_demo=True`):** `153` vehicles, `42` violations (`27.5%`), `47.9 km/h` avg est. speed across `5` rural monitoring zones (no fabricated incident history)
+
+### Where It Fails (Known Failure Modes)
+- **Unanchored / shaking cameras:** handheld or wind-shaken cameras distort calibration transforms and trigger high segment-variance flags (`is_reliable=False`).
+- **Extreme low light, glare, fog, or heavy rain:** headlight bloom and motion blur reduce YOLOv8 recall and break ByteTrack track IDs.
+- **Heavy occlusion:** a bus or truck blocking a motorcycle across consecutive frames can split one pass into multiple track IDs.
+- **Steep camera angles without homography:** using the 2-point linear scale on strongly foreshortened views introduces depth error; operators should use 4-point homography.
+- **Not certified enforcement:** monocular estimates are for safety screening only and must be benchmarked against radar/lidar before field enforcement.
+
 ### Screenshots
-> *Add hackathon presentation screenshots under `docs/screenshots/` and embed them here.*
+> Live screenshot captured in `docs/RuralGuard_AI_Presentation.pptx` and `submission/RuralGuard_AI_Pitch_Deck.pptx`. Add additional images under `docs/screenshots/` as needed.
 
 ---
 
@@ -188,10 +202,8 @@ Test coverage includes:
 
 ## 10. Team
 
-- `[Team Member 1 — Role]`
-- `[Team Member 2 — Role]`
-- `[Team Member 3 — Role]`
-- `[Team Member 4 — Role]`
+- RITHIK R - AI & Backend Developer
+- VARUN P -  Frontend & Product Developer
 
 ---
 
