@@ -196,9 +196,9 @@ Test coverage includes:
 
 ## 9. Demo and Pitch Links
 
-- **Live Demo Video:** `[INSERT DEMO VIDEO LINK HERE]`
-- **Pitch Deck:** `[INSERT PITCH DECK LINK HERE]`
-- **Hackathon Submission Page:** `[INSERT SUBMISSION LINK HERE]`
+- **Live Demo Video:** https://drive.google.com/file/d/1EmARxv-26wJsTt003IwJb_JMRlK4dhKU/view?usp=drivesdk
+- **Pitch Deck:** 
+- **Hackathon Submission Page:** https://unstop.com/competitions/1849206/submission/1738166 
 
 ## 10. Team
 
