@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #F4F5F1;
+    color: #252C28;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.48;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #ECEDE8;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C1C8BE;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A4AEA1;
+  }
+}
+
+@layer components {
+  .rg-panel {
+    @apply bg-surface border border-line rounded-md;
+  }
+
+  .rg-section-head {
+    @apply flex flex-wrap items-center justify-between gap-2 border-b border-line bg-subtle px-4 py-2.5;
+  }
+
+  .rg-section-index {
+    @apply font-mono text-[10px] font-semibold tracking-widest text-brand uppercase;
+  }
+
+  .rg-input {
+    @apply w-full rounded bg-surface border border-line-strong px-2.5 py-1.5 text-[13px] text-ink placeholder-ink-faint focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/30 transition-colors disabled:bg-recessed disabled:text-ink-muted;
+  }
+
+  .rg-select {
+    @apply rounded bg-surface border border-line-strong pl-2.5 pr-3 py-1.5 text-xs text-ink focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/30 transition-colors cursor-pointer;
+  }
+
+  select.rg-input {
+    @apply pr-3;
+  }
+
+  .rg-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded bg-brand hover:bg-brand-hover active:bg-brand-active disabled:bg-recessed disabled:text-ink-muted disabled:border disabled:border-line disabled:cursor-not-allowed px-3.5 py-1.5 text-xs font-semibold text-white transition-colors whitespace-nowrap;
+  }
+
+  .rg-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded bg-surface hover:bg-recessed border border-line-strong px-3 py-1.5 text-xs font-medium text-ink transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap;
+  }
+
+  .rg-btn-tertiary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink hover:bg-recessed transition-colors whitespace-nowrap;
+  }
+
+  .rg-btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded bg-danger-tint hover:bg-[#F3DDD9] border border-danger-border px-3 py-1.5 text-xs font-medium text-danger-text transition-colors disabled:opacity-50 whitespace-nowrap;
+  }
+
+  .rg-th {
+    @apply px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.07em] text-ink-muted whitespace-nowrap select-none font-mono;
+  }
+
+  .rg-td {
+    @apply px-3.5 py-2.5 text-[12.5px] text-ink-secondary whitespace-nowrap;
+  }
+
+  .rg-label {
+    @apply block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .rg-panel {
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}
